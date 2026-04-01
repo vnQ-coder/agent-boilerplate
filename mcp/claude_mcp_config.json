@@ -1,0 +1,68 @@
+{
+  "_comment": "Claude Desktop / Claude Code MCP configuration. Copy to ~/.claude/claude_desktop_config.json",
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "/Users/YOUR_USERNAME/projects"],
+      "_note": "File read/write — scope to your project directories only"
+    },
+    "github": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-github"],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "${GITHUB_TOKEN}"
+      },
+      "_note": "Full GitHub API — repos, issues, PRs, code search"
+    },
+    "brave-search": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-brave-search"],
+      "env": {
+        "BRAVE_API_KEY": "${BRAVE_SEARCH_API_KEY}"
+      },
+      "_note": "Real-time web search — privacy-focused"
+    },
+    "memory": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-memory"],
+      "_note": "Persistent knowledge graph memory across conversations"
+    },
+    "playwright": {
+      "command": "npx",
+      "args": ["-y", "@executeautomation/playwright-mcp-server"],
+      "_note": "Browser automation — navigate, click, fill, screenshot"
+    },
+    "postgres": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-postgres", "${DATABASE_URL}"],
+      "_note": "Direct PostgreSQL access — query and inspect schema"
+    },
+    "sentry": {
+      "command": "uvx",
+      "args": ["mcp-server-sentry", "--auth-token", "${SENTRY_AUTH_TOKEN}"],
+      "_note": "Error monitoring — fetch issues, traces, and alerts"
+    },
+    "slack": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-slack"],
+      "env": {
+        "SLACK_BOT_TOKEN": "${SLACK_BOT_TOKEN}",
+        "SLACK_TEAM_ID": "${SLACK_TEAM_ID}"
+      },
+      "_note": "Slack messaging — read channels, send messages"
+    },
+    "firecrawl": {
+      "command": "npx",
+      "args": ["-y", "firecrawl-mcp"],
+      "env": {
+        "FIRECRAWL_API_KEY": "${FIRECRAWL_API_KEY}"
+      },
+      "_note": "Web scraping — returns clean markdown, great for research"
+    },
+    "sequential-thinking": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-sequential-thinking"],
+      "_note": "Structured step-by-step reasoning — useful for planning tasks"
+    }
+  }
+}

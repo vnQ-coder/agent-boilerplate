@@ -1,0 +1,132 @@
+{
+  "mcpServers": {
+
+    "_comment_core": "── Core Infrastructure ──────────────────────────────",
+
+    "github": {
+      "command": "docker",
+      "args": ["run", "-i", "--rm", "-e", "GITHUB_PERSONAL_ACCESS_TOKEN", "ghcr.io/github/github-mcp-server"],
+      "env": { "GITHUB_PERSONAL_ACCESS_TOKEN": "${GITHUB_TOKEN}" },
+      "_note": "Official GitHub MCP (github/github-mcp-server). npm pkg deprecated Apr 2025 — use Docker."
+    },
+    "filesystem": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "."],
+      "_note": "File read/write — scoped to project root"
+    },
+    "brave-search": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-brave-search"],
+      "env": { "BRAVE_API_KEY": "${BRAVE_SEARCH_API_KEY}" },
+      "_note": "Real-time web search — used by /latest to verify package versions"
+    },
+    "memory": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-memory"],
+      "_note": "Persistent knowledge graph across sessions"
+    },
+    "sequential-thinking": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-sequential-thinking"],
+      "_note": "Structured multi-step reasoning for complex tasks"
+    },
+    "playwright": {
+      "command": "npx",
+      "args": ["-y", "@executeautomation/playwright-mcp-server"],
+      "_note": "Browser automation — navigate, click, screenshot, scrape"
+    },
+
+    "_comment_databases": "── Databases ─────────────────────────────────────────",
+
+    "postgres": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-postgres", "${DATABASE_URL}"],
+      "_note": "Query real PostgreSQL — schema inspection + SQL execution"
+    },
+    "mongodb": {
+      "command": "npx",
+      "args": ["-y", "@mongodb-js/mongodb-mcp-server", "--connectionString", "${MONGODB_URI}"],
+      "_note": "Official MongoDB MCP — collections, aggregations, indexes"
+    },
+
+    "_comment_payments": "── Payments ──────────────────────────────────────────",
+
+    "stripe": {
+      "command": "npx",
+      "args": ["-y", "@stripe/mcp", "--api-key", "${STRIPE_SECRET_KEY}"],
+      "_note": "Official Stripe MCP (stripe.com/docs/mcp). Customers, charges, subscriptions, webhooks. Remote option: mcp.stripe.com via OAuth."
+    },
+
+    "_comment_commerce": "── E-Commerce ────────────────────────────────────────",
+
+    "shopify-dev": {
+      "command": "npx",
+      "args": ["-y", "@shopify/dev-mcp@latest"],
+      "_note": "Official Shopify Dev MCP — search docs, explore API schemas, build Liquid/Functions. No auth required."
+    },
+    "shopify-admin": {
+      "command": "npx",
+      "args": ["-y", "shopify-mcp-server"],
+      "env": {
+        "SHOPIFY_ACCESS_TOKEN": "${SHOPIFY_ACCESS_TOKEN}",
+        "MYSHOPIFY_DOMAIN": "${SHOPIFY_STORE_DOMAIN}"
+      },
+      "_note": "Shopify Admin API — products, orders, customers, inventory (22 tools). community: antoineschaller/shopify-mcp-server"
+    },
+    "ebay": {
+      "command": "npx",
+      "args": ["-y", "@ebay/npm-public-api-mcp"],
+      "env": {
+        "EBAY_CLIENT_ID": "${EBAY_CLIENT_ID}",
+        "EBAY_CLIENT_SECRET": "${EBAY_CLIENT_SECRET}"
+      },
+      "_note": "Official eBay MCP (eBay/npm-public-api-mcp) — Browse API, Sell API, marketplace search"
+    },
+
+    "_comment_design": "── Design ────────────────────────────────────────────",
+
+    "figma": {
+      "command": "npx",
+      "args": ["-y", "figma-developer-mcp", "--figma-api-key", "${FIGMA_API_KEY}", "--stdio"],
+      "_note": "Figma MCP (GLips/figma-context-mcp, 5k+ stars) — read frames, extract design tokens, get component specs. Official Figma remote MCP also available at figma.com/developers/mcp"
+    },
+
+    "_comment_social": "── Social & Messaging ────────────────────────────────",
+
+    "whatsapp": {
+      "command": "npx",
+      "args": ["-y", "whatsapp-cloud-api-mcp-server"],
+      "env": {
+        "WHATSAPP_ACCESS_TOKEN": "${WHATSAPP_ACCESS_TOKEN}",
+        "WHATSAPP_PHONE_NUMBER_ID": "${WHATSAPP_PHONE_NUMBER_ID}",
+        "WHATSAPP_BUSINESS_ACCOUNT_ID": "${WHATSAPP_BUSINESS_ACCOUNT_ID}"
+      },
+      "_note": "WhatsApp Cloud API MCP (networkerman) — send messages, manage templates, handle media. Built from official Meta Cloud API Postman collection."
+    },
+    "meta-ads": {
+      "command": "npx",
+      "args": ["-y", "meta-ads-mcp"],
+      "env": {
+        "META_ACCESS_TOKEN": "${META_ACCESS_TOKEN}",
+        "META_AD_ACCOUNT_ID": "${META_AD_ACCOUNT_ID}"
+      },
+      "_note": "Meta Ads MCP (pipeboard-co/meta-ads-mcp) — Facebook + Instagram campaigns, audiences, analytics, creative. Uses Meta Marketing API."
+    },
+
+    "_comment_monitoring": "── Monitoring ────────────────────────────────────────",
+
+    "sentry": {
+      "command": "uvx",
+      "args": ["mcp-server-sentry", "--auth-token", "${SENTRY_AUTH_TOKEN}"],
+      "_note": "Sentry error monitoring — fetch issues, traces, alerts"
+    },
+
+    "_comment_ui": "── UI ────────────────────────────────────────────────",
+
+    "shadcn": {
+      "command": "npx",
+      "args": ["-y", "shadcn-mcp-server"],
+      "_note": "Shadcn component management"
+    }
+  }
+}

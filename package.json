@@ -1,0 +1,28 @@
+{
+  "name": "agent-boilerplate",
+  "version": "1.0.0",
+  "description": "Production-ready AI agent boilerplate — TypeScript/JS agents and MCP servers",
+  "scripts": {
+    "mcp:install": "npx -y @modelcontextprotocol/server-filesystem && npx -y @modelcontextprotocol/server-github && npx -y @modelcontextprotocol/server-brave-search && npx -y @modelcontextprotocol/server-memory",
+    "mastra:dev": "mastra dev",
+    "mastra:build": "mastra build"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.40.0",
+    "openai": "^4.80.0",
+    "@mastra/core": "^0.5.0",
+    "@mastra/mcp": "^0.5.0",
+    "ai": "^4.0.0",
+    "langchain": "^0.3.0",
+    "@langchain/anthropic": "^0.3.0",
+    "@langchain/openai": "^0.3.0",
+    "zod": "^3.23.0",
+    "dotenv": "^16.4.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.0",
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "vitest": "^2.1.0"
+  }
+}
